@@ -2,7 +2,7 @@
 
 ## 1. Giới thiệu
 
-ShopEasy là website thương mại điện tử mô phỏng một cửa hàng chuyên kinh doanh các sản phẩm công nghệ. Website cho phép người dùng xem danh sách sản phẩm, tìm kiếm, lọc sản phẩm theo danh mục, xem chi tiết sản phẩm, thêm vào giỏ hàng và đặt hàng trực tuyến.
+ShopEasy là website thương mại điện tử mô phỏng một cửa hàng chuyên kinh doanh các sản phẩm công nghệ. Website cho phép người dùng xem danh sách sản phẩm, tìm kiếm, lọc sản phẩm theo danh mục, xem chi tiết sản phẩm, thêm sản phẩm vào giỏ hàng và đặt hàng trực tuyến.
 
 Dự án được xây dựng bằng Next.js và React. Dữ liệu sản phẩm và đơn hàng được lưu trữ trong MySQL.
 
@@ -35,14 +35,10 @@ Dự án được xây dựng bằng Next.js và React. Dữ liệu sản phẩm
 
 ## 4. Cấu trúc thư mục
 
-Dự án được đặt tại:
-
-`D:\Projects\ShopEasy\Main`
-
-Cấu trúc chính:
+Cấu trúc chính của dự án:
 
 ```text
-Main/
+ShopEasy/
 ├── app/
 │   ├── about/
 │   │   └── page.jsx
@@ -67,7 +63,6 @@ Main/
 │   ├── routes/
 │   │   ├── orderRoutes.js
 │   │   └── productRoutes.js
-│   ├── .env
 │   ├── .env.example
 │   ├── db.js
 │   ├── server.js
@@ -81,22 +76,34 @@ Main/
 │   └── ProductBrowser.jsx
 ├── database/
 │   ├── ERD.md
+│   ├── schema.sql
 │   └── shopeasy_schema_and_seed.sql
+├── docs/
+│   └── evidence/
+│       ├── 01-hompage.png
+│       ├── 02-filter.png
+│       ├── 03-search.png
+│       ├── 04-product-detail.png
+│       ├── 05-cart.png
+│       ├── 06-checkout-success.png
+│       ├── desktop.png
+│       ├── mobile.png
+│       ├── tablet.png
+│       ├── PROJECT-PLAN.md
+│       └── TESTING.md
 ├── lib/
 │   ├── db.js
 │   └── format.js
 ├── public/
 │   ├── favicon.svg
 │   └── icons.svg
-├── .env.local
 ├── .env.example
 ├── .gitignore
 ├── MIGRATION_NOTES.md
 ├── next.config.mjs
 ├── package.json
 ├── package-lock.json
-├── postcss.config.mjs
-└── README.md
+└── postcss.config.mjs
 ```
 
 ## 5. Cơ sở dữ liệu
@@ -122,23 +129,17 @@ Sơ đồ cơ sở dữ liệu được lưu trong file `database/ERD.md`.
 
 ### Tạo database
 
-Sử dụng MySQL và chạy file SQL tại đường dẫn:
+Sử dụng MySQL và chạy file SQL:
 
-`D:\Projects\ShopEasy\Main\database\shopeasy_schema_and_seed.sql`
+`database/shopeasy_schema_and_seed.sql`
 
-Nếu sử dụng MySQL Command Line Client, chạy lệnh:
-
-```sql
-SOURCE D:/Projects/ShopEasy/Main/database/shopeasy_schema_and_seed.sql;
-```
-
-File SQL này dùng để tạo database, các bảng và thêm dữ liệu sản phẩm ban đầu.
+Có thể mở MySQL Workbench, chọn file SQL trên và thực thi để tạo database, các bảng và thêm dữ liệu sản phẩm ban đầu.
 
 ## 6. Cấu hình kết nối
 
 ### 6.1. Cấu hình frontend
 
-Tạo file `.env.local` tại thư mục chính `Main`, dựa trên file `.env.example`.
+Tạo file `.env.local` tại thư mục gốc của dự án, dựa trên file `.env.example`.
 
 Nội dung cấu hình:
 
@@ -165,13 +166,11 @@ Trong thư mục `backend`, tạo file `.env` dựa trên `backend/.env.example`
 
 ### Bước 1: Mở thư mục dự án
 
-Mở VS Code và chọn:
-
-`D:\Projects\ShopEasy\Main`
+Mở VS Code và chọn thư mục dự án ShopEasy.
 
 ### Bước 2: Cài đặt thư viện frontend
 
-Mở Terminal tại thư mục `Main` và chạy:
+Mở Terminal tại thư mục gốc của dự án và chạy:
 
 ```bash
 npm install
@@ -182,7 +181,7 @@ npm install
 Mở một Terminal khác và chạy:
 
 ```bash
-cd D:\Projects\ShopEasy\Main\backend
+cd backend
 npm install
 ```
 
@@ -204,7 +203,7 @@ Nếu khởi động thành công, Terminal sẽ hiển thị thông báo kết 
 
 ### Bước 6: Khởi động frontend
 
-Mở một Terminal khác tại thư mục `Main` và chạy:
+Mở một Terminal khác tại thư mục gốc của dự án và chạy:
 
 ```bash
 npm run dev
@@ -214,7 +213,7 @@ Sau đó truy cập website tại:
 
 `http://localhost:3000`
 
-Lưu ý: Khi kiểm tra chức năng đặt hàng, cần đảm bảo MySQL và backend vẫn đang chạy.
+**Lưu ý:** Khi kiểm tra chức năng đặt hàng, cần đảm bảo MySQL và backend vẫn đang chạy.
 
 ## 8. Các trang của website
 
@@ -239,7 +238,7 @@ Lưu ý: Khi kiểm tra chức năng đặt hàng, cần đảm bảo MySQL và 
 
 ## 10. Kiểm tra và chạy phiên bản production
 
-Để kiểm tra dự án có build thành công hay không, chạy tại thư mục `Main`:
+Để kiểm tra dự án có build thành công hay không, chạy tại thư mục gốc của dự án:
 
 ```bash
 npm run build
@@ -255,13 +254,16 @@ Website sẽ chạy tại:
 
 `http://localhost:3000`
 
-## 11. Một số lưu ý
+Khi kiểm tra các chức năng cần kết nối database, cần đảm bảo MySQL và backend vẫn đang hoạt động.
 
-- Cần cài đặt Node.js và MySQL trước khi chạy dự án.
-- Kiểm tra thông tin kết nối database nếu website không lấy được dữ liệu.
-- Backend và frontend cần được khởi động riêng bằng hai Terminal.
-- Không đưa mật khẩu database lên GitHub.
-- Khi triển khai lên máy chủ, cần cập nhật thông tin kết nối database và địa chỉ backend cho phù hợp.
+## 11. Tài liệu dự án
+
+Các tài liệu và hình ảnh kiểm thử được lưu trong thư mục `docs/evidence/`.
+
+- `docs/evidence/PROJECT-PLAN.md`: Kế hoạch dự án.
+- `docs/evidence/TESTING.md`: Các bước kiểm thử chức năng.
+- `docs/evidence/`: Hình ảnh giao diện trên desktop, tablet, mobile và kết quả kiểm thử.
+- `database/ERD.md`: Sơ đồ cơ sở dữ liệu.
 
 ---
 
